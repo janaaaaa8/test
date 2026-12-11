@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Feature Owner: Marwan Ahmed Kamal Ragaie | BINF 301 -->
+  <title>PulseEd — Academic Early Warning &amp; Recovery Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ================= 1. LOGIN SCREEN ================= -->
+  <section id="login-screen" class="login-wrapper">
+    <header class="login-topbar">
+      <div class="brand">
+        <div class="logo-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3L2 8l10 5 10-5-10-5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M5 10.5V16c0 2.2 3.1 4 7 4s7-1.8 7-4v-5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M7 13h2.5l1.5-2.5 2 5 1.5-2.5H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">PulseEd</div>
+          <div class="brand-subtitle" data-i18n="brandSubtitle">Academic Early Warning &amp; Recovery Portal</div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <button type="button" id="login-theme-btn" class="theme-toggle-btn" data-i18n="darkModeBtn">🌙 Dark Mode</button>
+        <select id="lang-select" class="select-control" aria-label="Language">
+          <option value="en">English (EN)</option>
+          <option value="ar">العربية (AR)</option>
+        </select>
+      </div>
+    </header>
+
+    <main class="login-main">
+      <div class="login-card">
+        <div class="avatar-ring" aria-hidden="true">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="8" r="3.8" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M5 19.5c1.5-3.4 4.1-5 7-5s5.5 1.6 7 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <h1 class="login-heading" data-i18n="welcomeBack">Welcome Back</h1>
+        <p class="muted small-text" data-i18n="loginPrompt">
+          Sign in with your university email and password to continue
+        </p>
+
+        <form id="login-form" class="login-form" novalidate>
+          <input
+            id="login-email"
+            type="email"
+            class="pill-input"
+            data-i18n-placeholder="emailPlaceholder"
+            placeholder="University Email (e.g. reham@giu-uni.de)"
+            required
+          />
+
+          <div class="password-wrap">
+            <input
+              id="login-password"
+              type="password"
+              class="pill-input"
+              data-i18n-placeholder="passwordPlaceholder"
+              placeholder="Password (min. 6 characters)"
+              required
+            />
+            <button type="button" id="toggle-pass-btn" class="ghost-inline-btn" data-i18n="showBtn">Show</button>
+          </div>
+
+          <p id="login-error" class="error-msg hidden"></p>
+
+          <div class="login-links-row">
+            <button type="button" id="demo-fill-btn" class="text-link" data-i18n="fillDemoBtn">Fill Demo Advisor</button>
+            <button type="button" id="forgot-btn" class="text-link" data-i18n="forgotPassword">Forget Password?</button>
+          </div>
+
+          <button type="submit" class="pill-primary-btn" data-i18n="loginBtn">Login</button>
+        </form>
+      </div>
+    </main>
+  </section>
+
+  <!-- ================= 2. MAIN WORKSPACE ================= -->
+  <div id="app-shell" class="hidden">
+    <header class="app-topbar">
+      <div class="topbar-left">
+        <button type="button" id="brand-home-btn" class="brand-button">
+          <span class="logo-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3L2 8l10 5 10-5-10-5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M5 10.5V16c0 2.2 3.1 4 7 4s7-1.8 7-4v-5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M7 13h2.5l1.5-2.5 2 5 1.5-2.5H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>
+            <strong class="brand-title">PulseEd</strong>
+            <small class="brand-subtitle" data-i18n="brandSubtitle">Academic Early Warning &amp; Recovery Portal</small>
+          </span>
+        </button>
+
+        <div class="v-divider"></div>
+        <h2 id="view-heading" class="current-view-title" data-i18n="navDashboards">Main Dashboard</h2>
+      </div>
+
+      <div class="topbar-right">
+        <span id="live-api-pill" class="api-pill">Loading API...</span>
+
+        <button type="button" id="app-theme-btn" class="theme-toggle-btn" data-i18n="darkModeBtn">🌙 Dark Mode</button>
+
+        <button type="button" id="bell-btn" class="icon-circle-btn" aria-label="Notifications">
+          🔔 <span class="notif-dot">3</span>
+        </button>
+
+        <button type="button" id="avatar-settings-btn" class="user-badge-btn" title="Open Settings">
+          <span class="user-avatar">RH</span>
+          <span class="user-info">
+            <strong id="topbar-user-name">Dr. Reham H.</strong>
+            <small class="muted" data-i18n="instructorRole">Instructor and Advisor</small>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="main-nav" aria-label="Primary Navigation">
+      <div class="nav-tabs">
+        <button type="button" class="nav-tab active" data-view="dashboards" data-i18n="navDashboards">Dashboards</button>
+        <button type="button" class="nav-tab" data-view="students" data-i18n="navStudents">Students</button>
+        <button type="button" class="nav-tab" data-view="reports" data-i18n="navReports">Reports</button>
+        <button type="button" class="nav-tab" data-view="settings" data-i18n="navSettings">Settings</button>
+      </div>
+
+      <div class="nav-filters" id="dashboard-filters">
+        <select id="year-filter" class="filter-select" aria-label="Year Group">
+          <option value="ALL" data-i18n="yearAll">Year Group: All Years</option>
+          <option value="Year 2" data-i18n="year2">Year Group: Year 2</option>
+          <option value="Year 3" data-i18n="year3">Year Group: Year 3</option>
+        </select>
+        <select id="semester-filter" class="filter-select" aria-label="Semester">
+          <option value="Fall 2026" data-i18n="semFall">Semester: Fall 2026</option>
+          <option value="Spring 2026" data-i18n="semSpring">Semester: Spring 2026</option>
+        </select>
+      </div>
+    </nav>
+
+    <main class="workspace">
+      <!-- ==================== VIEW 1: DASHBOARDS ==================== -->
+      <section id="view-dashboards" class="view-section stack-xl">
+        <div class="kpi-grid">
+          <div class="card kpi-card kpi-accent-blue">
+            <div class="kpi-top">
+              <span class="kpi-icon blue-bg">👥</span>
+              <span class="kpi-number" id="kpi-monitored">1,420</span>
+            </div>
+            <div class="kpi-label" data-i18n="kpiMonitored">students monitored</div>
+          </div>
+
+          <div class="card kpi-card kpi-accent-orange">
+            <div class="kpi-top">
+              <span class="kpi-icon orange-bg">⚠️</span>
+              <span class="kpi-number danger-text" id="kpi-high">84</span>
+            </div>
+            <div class="kpi-label" data-i18n="kpiHighRisk">at high risk</div>
+          </div>
+
+          <div class="card kpi-card kpi-accent-indigo">
+            <div class="kpi-top">
+              <span class="kpi-icon indigo-bg">✋</span>
+              <span class="kpi-number" id="kpi-pending">36</span>
+            </div>
+            <div class="kpi-label" data-i18n="kpiPending">pending interventions</div>
+          </div>
+
+          <div class="card kpi-card kpi-accent-green">
+            <div class="kpi-top">
+              <span class="kpi-icon green-bg">↗</span>
+              <span class="kpi-number good-text" id="kpi-resolution">78.5%</span>
+            </div>
+            <div class="kpi-label" data-i18n="kpiResolution">Risk-Resolution Rate</div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="card">
+            <div class="card-header-row">
+              <div>
+                <h3 data-i18n="chartTriggersTitle">Early Warning System Triggers</h3>
+                <p class="muted small-text" data-i18n="chartTriggersSub">
+                  Hover any bar to inspect active student counts per trigger
+                </p>
+              </div>
+              <span class="chip-tag" id="triggers-hover-readout">Hover a bar</span>
+            </div>
+            <div id="triggers-chart" class="bar-chart-area"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header-row">
+              <div>
+                <h3 data-i18n="chartDistTitle">Academic Risk Distribution</h3>
+                <p class="muted small-text" data-i18n="chartDistSub">
+                  Cohort breakdown across non-overlapping risk tiers
+                </p>
+              </div>
+              <span class="chip-tag" id="dist-hover-readout">Hover a bar</span>
+            </div>
+            <div id="distribution-chart" class="bar-chart-area"></div>
+          </div>
+        </div>
+
+        <div class="card quick-banner">
+          <div>
+            <strong data-i18n="bannerTitle">Need to inspect individual student records?</strong>
+            <p class="muted small-text" data-i18n="bannerSub">
+              Open the Student List to view course-level grade breakdowns, attendance, and TA recovery actions.
+            </p>
+          </div>
+          <button type="button" id="goto-students-btn" class="primary-btn" data-i18n="openStudentsBtn">
+            Open Student List →
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: STUDENTS (LIST + COURSE BREAKDOWN PROFILE) ==================== -->
+      <section id="view-students" class="view-section hidden stack-xl">
+        <div id="student-list-panel" class="card">
+          <div class="card-header-row wrap">
+            <div>
+              <h2 class="section-title" data-i18n="studentListTitle">Student List</h2>
+              <p class="muted small-text" data-i18n="studentListSub">
+                Select View on any student row to inspect their course-level grades and risk simulator
+              </p>
+            </div>
+            <div class="row-gap wrap">
+              <select id="risk-filter-select" class="filter-select" aria-label="Filter by risk">
+                <option value="ALL" data-i18n="filterAllRisk">All Risk Levels</option>
+                <option value="HIGH" data-i18n="filterHighRisk">High Risk</option>
+                <option value="MEDIUM" data-i18n="filterMedRisk">Medium Risk</option>
+                <option value="LOW" data-i18n="filterLowRisk">Low Risk</option>
+              </select>
+              <input
+                id="student-search"
+                type="search"
+                class="search-input"
+                data-i18n-placeholder="searchStudentPlaceholder"
+                placeholder="Search by name or Student ID..."
+              />
+            </div>
+          </div>
+
+          <div class="table-container">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th data-i18n="colName">Student Name</th>
+                  <th data-i18n="colId">Student ID</th>
+                  <th data-i18n="colMajor">Major</th>
+                  <th data-i18n="colFlaggedCourses">Flagged Modules</th>
+                  <th data-i18n="colRisk">Overall Status</th>
+                  <th data-i18n="colAction">Action</th>
+                </tr>
+              </thead>
+              <tbody id="students-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="student-detail-panel" class="hidden stack-xl">
+          <div class="card row-between wrap">
+            <div class="student-identity">
+              <div class="big-avatar" id="detail-avatar">YK</div>
+              <div>
+                <h2 id="detail-name">Youssef Karim</h2>
+                <p id="detail-meta" class="muted small-text">
+                  ID: 20250714 · Business Informatics · Year 2 (Fall 2026)
+                </p>
+                <div class="badges-row">
+                  <span id="detail-risk-badge" class="risk-pill high">HIGH RISK</span>
+                  <span class="small-text"><strong data-i18n="advisorText">Advisor:</strong> Dr. Reham H.</span>
+                </div>
+              </div>
+            </div>
+            <button type="button" id="back-to-list-btn" class="outline-btn" data-i18n="backToListBtn">
+              ← Back to Student List
+            </button>
+          </div>
+
+          <div class="detail-grid">
+            <div class="stack-xl">
+              <!-- OVERALL SEMESTER METRICS -->
+              <div class="card">
+                <h3 data-i18n="academicMetrics">Semester Performance Summary</h3>
+                <div class="metrics-4">
+                  <div class="metric-tile">
+                    <span class="muted small-text" data-i18n="metricAttendance">Avg. Attendance</span>
+                    <strong class="metric-val" id="detail-att">68%</strong>
+                  </div>
+                  <div class="metric-tile">
+                    <span class="muted small-text" data-i18n="metricMidterm">Avg. Midterm</span>
+                    <strong class="metric-val" id="detail-mid">44%</strong>
+                  </div>
+                  <div class="metric-tile">
+                    <span class="muted small-text" data-i18n="metricQuizzes">Avg. Quizzes</span>
+                    <strong class="metric-val" id="detail-quiz">58%</strong>
+                  </div>
+                  <div class="metric-tile">
+                    <span class="muted small-text" data-i18n="metricAssign">Avg. Labs/Assign.</span>
+                    <strong class="metric-val" id="detail-assign">72%</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- NEW: COURSE-LEVEL GRADE BREAKDOWN SYSTEM -->
+              <div class="card">
+                <div class="card-header-row wrap">
+                  <div>
+                    <h3 data-i18n="courseBreakdownTitle">Course-Level Grade Breakdown</h3>
+                    <p class="muted small-text" data-i18n="courseBreakdownSub">
+                      Module-by-module assessment standing (Midterm &lt; 50% or Attendance &lt; 75% triggers a flag)
+                    </p>
+                  </div>
+                  <span class="chip-tag" id="course-count-chip">4 Enrolled Modules</span>
+                </div>
+
+                <div class="table-container">
+                  <table class="clean-table">
+                    <thead>
+                      <tr>
+                        <th data-i18n="colModule">Course Module</th>
+                        <th data-i18n="colMidterm">Midterm</th>
+                        <th data-i18n="colQuizzes">Quizzes</th>
+                        <th data-i18n="colLabs">Labs / Assign.</th>
+                        <th data-i18n="colAttendance">Attendance</th>
+                        <th data-i18n="colWeighted">Weighted Avg.</th>
+                        <th data-i18n="colStatus">Module Flag</th>
+                        <th data-i18n="colTest">Simulate</th>
+                      </tr>
+                    </thead>
+                    <tbody id="course-breakdown-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- INTERACTIVE THRESHOLD SIMULATOR -->
+              <div class="card stack-md">
+                <div class="row-between wrap">
+                  <div>
+                    <h3 data-i18n="simTitle">Rule-Based Risk Threshold Simulator</h3>
+                    <p class="muted small-text" id="sim-active-course-label">
+                      Testing thresholds for: Overall Student Standing
+                    </p>
+                  </div>
+                  <button type="button" id="sim-reset-btn" class="outline-btn" data-i18n="resetBtn">Reset</button>
+                </div>
+
+                <div class="sliders-grid">
+                  <div>
+                    <label for="sim-att-slider" class="slider-label">
+                      <span data-i18n="metricAttendance">Attendance Rate</span>: <strong id="sim-att-label">68%</strong>
+                    </label>
+                    <input id="sim-att-slider" type="range" min="30" max="100" value="68" class="range-input" />
+                  </div>
+                  <div>
+                    <label for="sim-mid-slider" class="slider-label">
+                      <span data-i18n="metricMidterm">Midterm Score</span>: <strong id="sim-mid-label">44%</strong>
+                    </label>
+                    <input id="sim-mid-slider" type="range" min="0" max="100" value="44" class="range-input" />
+                  </div>
+                </div>
+
+                <div id="sim-output-box" class="callout-box"></div>
+              </div>
+            </div>
+
+            <!-- INTERVENTIONS SIDEBAR -->
+            <aside class="card stack-md">
+              <h3 data-i18n="interventionsTitle">Interventions &amp; Actions</h3>
+              <div class="callout-box" id="detail-status-note">
+                High Risk — Mandatory TA Office Hours Recommended
+              </div>
+              <p class="small-text muted" id="detail-plan-text">
+                Assigned to TA Iman for weekly problem-solving review and mid-semester advisor check-in.
+              </p>
+              <button type="button" id="assign-ta-btn" class="primary-btn full-width" data-i18n="assignTaBtn">
+                Assign TA Office Hours
+              </button>
+              <button type="button" id="schedule-adv-btn" class="outline-btn full-width" data-i18n="scheduleAdvBtn">
+                Schedule Advisor Meeting
+              </button>
+              <button type="button" id="log-sms-btn" class="outline-btn full-width" data-i18n="logSmsBtn">
+                Log SMS Reminder (Demo)
+              </button>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: REPORTS AND ANALYTICS ==================== -->
+      <section id="view-reports" class="view-section hidden stack-xl">
+        <div class="row-between wrap">
+          <div>
+            <h2 class="section-title" data-i18n="reportsTitle">Reports and Analytics</h2>
+            <p class="muted small-text" data-i18n="reportsSub">
+              Course-level risk comparison and weekly post-midterm risk trend
+            </p>
+          </div>
+          <button type="button" id="export-csv-btn" class="outline-btn" data-i18n="exportReportBtn">
+            ⬇ Export Report (CSV)
+          </button>
+        </div>
+
+        <div class="charts-grid">
+          <div class="card">
+            <div class="card-header-row">
+              <div>
+                <h3 data-i18n="riskByCourseTitle">Risk by Course</h3>
+                <p class="muted small-text" data-i18n="riskByCourseSub">
+                  Percentage of enrolled students flagged at risk per module
+                </p>
+              </div>
+              <span class="chip-tag" id="course-hover-readout">Hover a bar</span>
+            </div>
+            <div id="course-risk-chart" class="bar-chart-area"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header-row">
+              <div>
+                <h3 data-i18n="riskTrendTitle">Risk Trend Over Time</h3>
+                <p class="muted small-text" data-i18n="riskTrendSub">
+                  Weekly flagged student index from Week 1 to Week 7
+                </p>
+              </div>
+              <span class="chip-tag" id="trend-hover-readout">Week 7: 84 flags</span>
+            </div>
+            <div class="trend-chart-wrap">
+              <svg id="trend-svg" viewBox="0 0 460 190" class="trend-svg" role="img" aria-label="Risk Trend Over Time">
+                <defs>
+                  <linearGradient id="trendGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#22c55e" stop-opacity="0.32"/>
+                    <stop offset="100%" stop-color="#22c55e" stop-opacity="0.02"/>
+                  </linearGradient>
+                </defs>
+                <line x1="40" y1="30" x2="430" y2="30" stroke="var(--border)" stroke-width="1"/>
+                <line x1="40" y1="70" x2="430" y2="70" stroke="var(--border)" stroke-width="1"/>
+                <line x1="40" y1="110" x2="430" y2="110" stroke="var(--border)" stroke-width="1"/>
+                <line x1="40" y1="150" x2="430" y2="150" stroke="var(--border)" stroke-width="1"/>
+
+                <polygon
+                  points="50,132 110,108 170,102 230,68 290,90 350,70 415,36 415,150 50,150"
+                  fill="url(#trendGrad)"
+                />
+                <polyline
+                  fill="none"
+                  stroke="#22c55e"
+                  stroke-width="3"
+                  points="50,132 110,108 170,102 230,68 290,90 350,70 415,36"
+                />
+                <circle class="trend-pt" data-label="Week 1: 44 flags" cx="50" cy="132" r="5" fill="var(--surface)" stroke="#22c55e" stroke-width="2.5"/>
+                <circle class="trend-pt" data-label="Week 2: 56 flags" cx="110" cy="108" r="5" fill="var(--surface)" stroke="#22c55e" stroke-width="2.5"/>
+                <circle class="trend-pt" data-label="Week 3: 60 flags" cx="170" cy="102" r="5" fill="var(--surface)" stroke="#22c55e" stroke-width="2.5"/>
+                <circle class="trend-pt" data-label="Week 4: 74 flags" cx="230" cy="68" r="5" fill="var(--surface)" stroke="#22c55e" stroke-width="2.5"/>
+                <circle class="trend-pt" data-label="Week 5: 65 flags" cx="290" cy="90" r="5" fill="var(--surface)" stroke="#22c55e" stroke-width="2.5"/>
+                <circle class="trend-pt" data-label="Week 6: 73 flags" cx="350" cy="70" r="5" fill="var(--surface)" stroke="#22c55e" stroke-width="2.5"/>
+                <circle class="trend-pt" data-label="Week 7: 84 flags" cx="415" cy="36" r="5.5" fill="var(--surface)" stroke="#22c55e" stroke-width="2.5"/>
+
+                <text x="50" y="172" text-anchor="middle" font-size="11" fill="var(--muted)">Week 1</text>
+                <text x="170" y="172" text-anchor="middle" font-size="11" fill="var(--muted)">Week 3</text>
+                <text x="290" y="172" text-anchor="middle" font-size="11" fill="var(--muted)">Week 5</text>
+                <text x="415" y="172" text-anchor="middle" font-size="11" fill="var(--muted)">Week 7</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 4: SETTINGS ==================== -->
+      <section id="view-settings" class="view-section hidden stack-xl">
+        <h2 class="section-title" data-i18n="settingsTitle">Settings</h2>
+
+        <div class="settings-grid">
+          <div class="settings-menu">
+            <button type="button" class="settings-tab active" data-stab="profile">
+              👤 <span data-i18n="stabProfile">Profile</span>
+            </button>
+            <button type="button" class="settings-tab" data-stab="notifications">
+              🔔 <span data-i18n="stabNotif">Notifications</span>
+            </button>
+            <button type="button" class="settings-tab" data-stab="security">
+              🔒 <span data-i18n="stabSecurity">Security</span>
+            </button>
+          </div>
+
+          <div class="card">
+            <div id="stab-profile" class="stab-content">
+              <div class="row-between wrap">
+                <h3 data-i18n="profileInfoTitle">Profile Information</h3>
+                <button type="button" id="edit-profile-btn" class="primary-btn" data-i18n="editProfileBtn">
+                  Edit Profile
+                </button>
+              </div>
+
+              <div class="profile-summary-box top-space">
+                <div class="profile-silhouette" aria-hidden="true">
+                  <svg width="56" height="56" viewBox="0 0 24 24" fill="currentColor">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6H4z"/>
+                  </svg>
+                </div>
+                <div class="stack-sm">
+                  <strong id="settings-prof-name" class="large-text">Dr. Reham H.</strong>
+                  <span id="settings-prof-role" class="muted">Instructor and Advisor</span>
+                  <span id="settings-prof-email" class="mono-text">Reham@giu-uni.de</span>
+                </div>
+              </div>
+
+              <form id="edit-profile-form" class="hidden stack-md top-space">
+                <div>
+                  <label class="slider-label" for="edit-name-input" data-i18n="fullNameLabel">Full Name</label>
+                  <input id="edit-name-input" type="text" class="search-input full-width" value="Dr. Reham H." />
+                </div>
+                <div>
+                  <label class="slider-label" for="edit-role-input" data-i18n="roleLabel">Academic Role</label>
+                  <input id="edit-role-input" type="text" class="search-input full-width" value="Instructor and Advisor" />
+                </div>
+                <button type="submit" class="primary-btn" data-i18n="saveChangesBtn">Save Changes</button>
+              </form>
+            </div>
+
+            <div id="stab-notifications" class="stab-content hidden stack-md">
+              <h3 data-i18n="notifPrefsTitle">Alert &amp; Notification Preferences</h3>
+              <label class="check-row">
+                <input type="checkbox" checked />
+                <span data-i18n="notifOpt1">Email summary when a student drops below 50% on midterms</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" checked />
+                <span data-i18n="notifOpt2">Flag students when attendance falls below 75%</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" />
+                <span data-i18n="notifOpt3">Weekly digest of TA office-hour attendance</span>
+              </label>
+            </div>
+
+            <div id="stab-security" class="stab-content hidden stack-md">
+              <h3 data-i18n="securityTitle">Account &amp; Session</h3>
+              <p class="muted small-text" data-i18n="securityDesc">
+                Signed in locally for BINF 301 client-side demonstration.
+              </p>
+              <div>
+                <button type="button" id="logout-btn" class="outline-btn danger-border" data-i18n="logoutBtn">
+                  Log Out
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Load the split JavaScript files in the required order -->
+  <script src="member-2-data.js"></script>
+  <script src="member-3-language.js"></script>
+  <script src="member-4-core.js"></script>
+  <script src="member-5-navigation.js"></script>
+  <script src="member-6-students.js"></script>
+  <script src="member-7-interactions.js"></script>
+</body>
+</html>
